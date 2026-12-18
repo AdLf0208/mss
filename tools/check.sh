@@ -16,8 +16,8 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
-export PATH="/home/adlf/Desktop/all_the_mods_10_rust_rewrite/ports/_shared/bin/horizon-11cd443:$PATH"
-export HORIZON_SDK_BASE="${HORIZON_SDK_BASE:-/home/adlf/Desktop/all_the_mods_10_rust_rewrite/ports/_shared/sdk/11cd443/channel}"
+export PATH="/home/adlf/Desktop/all_the_mods_10_rust_rewrite/ports/_shared/bin/horizon-7ec3f5b:$PATH"
+export HORIZON_SDK_BASE="${HORIZON_SDK_BASE:-/home/adlf/Desktop/all_the_mods_10_rust_rewrite/ports/_shared/sdk/7ec3f5b/channel}"
 export TMPDIR="${TMPDIR:-$PWD/target/tmp}"
 mkdir -p "$TMPDIR"
 
@@ -42,7 +42,7 @@ step python3 tools/notice.py mss.hmod
 
 # The deliverable is the port root's copy: `check` and `fits` must see the bytes this run built.
 step cargo horizon-mod check mss.hmod
-step cargo horizon-mod fits --build 11cd443 mss.hmod
+step cargo horizon-mod fits --build 7ec3f5b mss.hmod
 
 # A second build in the same lease, compared byte-for-byte with the delivered copy.
 rm -f Cargo.lock
